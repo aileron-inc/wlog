@@ -48,6 +48,7 @@ RUN RUBY_VERSION=$(ls /root/.local/share/mise/installs/ruby | grep -E '^[0-9]' |
 ENV PATH="/opt/ruby/bin:/opt/bun/bin:${PATH}"
 
 COPY Gemfile Gemfile.lock ./
+RUN gem install bundler -v 4.0.26 --no-document
 RUN --mount=type=cache,id=bundle-cache,target=/usr/local/bundle/cache bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git
 
